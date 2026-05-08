@@ -50,6 +50,14 @@ layout: base
   <div id="social-section">
   </div>
   <script>
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
     function getPostLinkFromUri(uri) {
       return `https://bsky.app/profile/${uri.replace("at://", "").replace("/app.bsky.feed.post/", "/post/")}`;
     }
@@ -57,12 +65,13 @@ layout: base
       return `https://cdn.bsky.app/img/${useThumbnail ? "feed_thumbnail" : "feed_fullsize"}/plain/${did}/${blobLink}`;
     }
     function createHtmlTextForRecord(record) {
-      var htmlText = `<span>`
+      var htmlText = `<span>`;
 
       const textEncoder = new TextEncoder();
       const utf8Decoder = new TextDecoder();
-      const utf8Text = new Uint8Array(record.text.length * 3);
-      textEncoder.encodeInto(record.text, utf8Text);
+      var postText = escapeHtml(record.text);
+      const utf8Text = new Uint8Array(postText.length * 3);
+      textEncoder.encodeInto(postText, utf8Text);
 
       var charIdx = 0;
       for (const facetIdx in record.facets) {
@@ -121,14 +130,17 @@ layout: base
               const image = images[imageIdx];
               const thumbnailLink = getImageLinkFromBlob(replyPost.author.did, image.image.ref.$link, true);
               const fullSizelLink = getImageLinkFromBlob(replyPost.author.did, image.image.ref.$link, false);
-              embedHtml += `<a href="${fullSizelLink}" target="_blank"><img class="comment-image" src="${thumbnailLink}" alt="${image.alt}"></a>`
+              var imageAltText = escapeHtml(image.alt);
+              embedHtml += `<a href="${fullSizelLink}" target="_blank"><img class="comment-image" src="${thumbnailLink}" alt="${imageAltText}"></a>`
             }
           }
         }
 
+        var authorDisplayName = escapeHtml(replyPost.author.displayName);
+        var authorHandle = escapeHtml(replyPost.author.handle);
         htmlText += `
         <div class="comment-block">
-          <span class="comment-title"><img src="${replyPost.author.avatar}" class="comment-avatar"> ${replyPost.author.displayName} <a href="https://bsky.app/profile/${replyPost.author.did}" target="_blank">@${replyPost.author.handle}</a></span>
+          <span class="comment-title"><img src="${replyPost.author.avatar}" class="comment-avatar"> ${authorDisplayName} <a href="https://bsky.app/profile/${replyPost.author.did}" target="_blank">@${authorHandle}</a></span>
           <div class="comment-text">${postText}</div>
           ${embedHtml}
           <div class="comment-links">
