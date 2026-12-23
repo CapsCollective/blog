@@ -158,6 +158,12 @@ h1, h2, .accent-font {
 	line-height: 1.2;
 }
 
+.video-embed {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
 .comment-section {
 	margin-bottom: 20px;
 }
