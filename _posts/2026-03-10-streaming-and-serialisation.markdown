@@ -9,9 +9,9 @@ social_links:
     - { platform: Bluesky, user_url: "https://bsky.app/profile/jonjondev.com", icon_class: "fab fa-bluesky" }
     - { platform: Mastodon, user_url: "https://aus.social/@jonjon", icon_class: "fab fa-mastodon" }
     - { platform: LinkedIn, user_url: "https://www.linkedin.com/in/jonjondev", icon_class: "fab fa-linkedin-in" }
-image: /assets/img/siege-string-tokens/link_preview.png
+image: /assets/img/streaming-and-serialisation/link_preview.png
 description: Having worked with Unreal Engine's World Partition systems on a multi-platform, open-world title, I've put together the learnings and hidden pitfalls encountered along the way.
-at_post_uri: "at://did:plc:pnjutx4jmndm3y52p22wxkfi/app.bsky.feed.post/"
+at_post_uri: "at://did:plc:pnjutx4jmndm3y52p22wxkfi/app.bsky.feed.post/3n5evjazahc2o"
 ---
 
 [gcap-recording]: https://www.youtube.com/watch?v=seuzab73J2g
